@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="brand-title">
+  <title id="brand-title">Reconcile360</title>
+  <g fill-rule="evenodd">
+    <path fill="#7269EF" d="M19 3h24l9 9-9 9H23l-9-9z"/>
+    <path fill="#5148D5" d="M19 3h24l9 9-9 9H23l-9-9z" transform="rotate(90 32 32)"/>
+    <path fill="#5D53DF" d="M19 3h24l9 9-9 9H23l-9-9z" transform="rotate(180 32 32)"/>
+    <path fill="#8178F4" d="M19 3h24l9 9-9 9H23l-9-9z" transform="rotate(270 32 32)"/>
+    <path fill="#4239BA" d="M25 23.5h8.4c4.4 0 7 2.5 7 6.1 0 2.8-1.4 4.8-3.8 5.7l5 6.9h-5.1l-4.4-6.3h-2.8v6.3H25V23.5zm4.3 3.6v5.4h4c1.9 0 2.9-1 2.9-2.7s-1-2.7-2.9-2.7h-4z"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "reconcile360",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "dev": "npm run build && node scripts/dev.mjs",
+    "test": "npm run build && node scripts/test-import.mjs && node scripts/test-mapping-workspace.mjs && node scripts/test-lifecycle.mjs && node scripts/test-dashboard.mjs && node scripts/test-product-ui.mjs && node scripts/test-live-simulation.mjs && node scripts/test-ask-grounded.mjs && node scripts/test-interactive.mjs && node scripts/test-workflow.mjs && node scripts/test-benchmark-volume.mjs"
+  }
+}

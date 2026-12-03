@@ -1,0 +1,420 @@
+{
+  "logic": [
+    {
+      "row": 2,
+      "id": "pay_TEST_T01",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 3,
+      "id": "pay_TEST_T02",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 4,
+      "id": "pay_TEST_T03",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 5,
+      "id": "pay_TEST_T04",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 6,
+      "id": "pay_TEST_T05",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 7,
+      "id": "pay_TEST_T06",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 8,
+      "id": "pay_TEST_T07",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 9,
+      "id": "pay_TEST_T08",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 10,
+      "id": "pay_TEST_T09",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 11,
+      "id": "pay_TEST_T10",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 12,
+      "id": "pay_TEST_T11",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 13,
+      "id": "pay_TEST_T12",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Amount mismatch | 5713 | 5712",
+      "actual_reasons": "Amount mismatch (₹5,713.00 vs ₹5,712.00)",
+      "match": true
+    },
+    {
+      "row": 14,
+      "id": "pay_TEST_T13",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Amount mismatch | 8200",
+      "actual_reasons": "Amount mismatch (₹8,200.00 vs ₹8,200.01)",
+      "match": true
+    },
+    {
+      "row": 15,
+      "id": "pay_TEST_T14",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Gateway fee mismatch | 241.00 | 236.00",
+      "actual_reasons": "Gateway fee mismatch (₹241.00 vs expected ₹236.00)",
+      "match": true
+    },
+    {
+      "row": 16,
+      "id": "pay_TEST_T15",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Gateway fee mismatch | 70.80",
+      "actual_reasons": "Gateway fee mismatch (₹0.00 vs expected ₹70.80)",
+      "match": true
+    },
+    {
+      "row": 17,
+      "id": "pay_TEST_T16",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Wrong beneficiary | acc_TEST_UNKNOWN_99",
+      "actual_reasons": "Wrong beneficiary: platform account acc_TEST_UNKNOWN_99 (expected acc_TEST_SELLER_RZP01)",
+      "match": true
+    },
+    {
+      "row": 18,
+      "id": "pay_TEST_T17",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Wrong beneficiary | acc_TEST_LENDER_B | acc_TEST_LENDER_A",
+      "actual_reasons": "Wrong beneficiary: partner account acc_TEST_LENDER_B (expected acc_TEST_LENDER_A)",
+      "match": true
+    },
+    {
+      "row": 19,
+      "id": "pay_TEST_T18",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Wrong beneficiary | platform account | partner account",
+      "actual_reasons": "Wrong beneficiary: platform and lending partner accounts swapped | Wrong beneficiary: platform account acc_TEST_LENDER_B (expected acc_TEST_SELLER_CF11) | Wrong beneficiary: partner account acc_TEST_SELLER_CF11 (expected acc_TEST_LENDER_B)",
+      "match": true
+    },
+    {
+      "row": 20,
+      "id": "pay_TEST_T19",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Split mismatch | 6085.40 | 6085.41",
+      "actual_reasons": "Split mismatch: partner ₹6,085.40 vs expected ₹6,085.41 (difference −₹0.01)",
+      "match": true
+    },
+    {
+      "row": 21,
+      "id": "pay_TEST_T20",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Split mismatch | 686.16 | 676.16 | Credits exceed net amount",
+      "actual_reasons": "Split mismatch: platform ₹686.16 vs expected ₹676.16 (difference +₹10.00) | Credits exceed net amount",
+      "match": true
+    },
+    {
+      "row": 22,
+      "id": "pay_TEST_T21",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Split mismatch: platform | Split mismatch: partner",
+      "actual_reasons": "Split mismatch: platform ₹2,441.00 vs expected ₹488.20 (difference +₹1,952.80) | Split mismatch: partner ₹2,441.00 vs expected ₹4,393.80 (difference −₹1,952.80)",
+      "match": true
+    },
+    {
+      "row": 23,
+      "id": "pay_TEST_T22",
+      "expected": "PENDING",
+      "actual": "PENDING",
+      "expected_reasons": "Platform credit not received",
+      "actual_reasons": "Platform credit not received",
+      "match": true
+    },
+    {
+      "row": 24,
+      "id": "pay_TEST_T23",
+      "expected": "PENDING",
+      "actual": "PENDING",
+      "expected_reasons": "No settlement yet",
+      "actual_reasons": "No settlement yet",
+      "match": true
+    },
+    {
+      "row": 25,
+      "id": "pay_TEST_T24",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Missing UTR on partner credit",
+      "actual_reasons": "Missing UTR on partner credit",
+      "match": true
+    },
+    {
+      "row": 26,
+      "id": "pay_TEST_T25",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Same UTR for both beneficiaries",
+      "actual_reasons": "Same UTR for both beneficiaries",
+      "match": true
+    },
+    {
+      "row": 27,
+      "id": "pay_TEST_T26",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "UTR already used by another payment | pay_TEST_T01",
+      "actual_reasons": "UTR already used by another payment (pay_TEST_T01)",
+      "match": true
+    },
+    {
+      "row": 28,
+      "id": "pay_TEST_T27",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Money moved on a failed payment",
+      "actual_reasons": "Money moved on a failed payment",
+      "match": true
+    },
+    {
+      "row": 29,
+      "id": "pay_TEST_T28",
+      "expected": "NOT ELIGIBLE",
+      "actual": "NOT ELIGIBLE",
+      "expected_reasons": "Failed payment, no settlement expected",
+      "actual_reasons": "Failed payment, no settlement expected",
+      "match": true
+    },
+    {
+      "row": 30,
+      "id": "pay_TEST_T29",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Refunded after settlement | recover from lending partner",
+      "actual_reasons": "Refunded after settlement – recover from lending partner",
+      "match": true
+    },
+    {
+      "row": 31,
+      "id": "pay_TEST_T30",
+      "expected": "PENDING",
+      "actual": "PENDING",
+      "expected_reasons": "Awaiting capture",
+      "actual_reasons": "Awaiting capture",
+      "match": true
+    },
+    {
+      "row": 32,
+      "id": "pay_TEST_T31",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Duplicate payment on order | order_TEST_T03 | refund expected",
+      "actual_reasons": "Duplicate payment on order order_TEST_T03 – refund expected",
+      "match": true
+    },
+    {
+      "row": 33,
+      "id": "pay_TEST_T32",
+      "expected": "NEEDS MAPPING",
+      "actual": "NEEDS MAPPING",
+      "expected_reasons": "Unknown merchant ID MID_TEST_UNKNOWN",
+      "actual_reasons": "Unknown merchant ID MID_TEST_UNKNOWN",
+      "match": true
+    },
+    {
+      "row": 34,
+      "id": "pay_TEST_T33",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Gateway does not match merchant ID | Cashfree | Razorpay",
+      "actual_reasons": "Gateway does not match merchant ID (Cashfree vs mapped Razorpay)",
+      "match": true
+    },
+    {
+      "row": 35,
+      "id": "pay_TEST_T34",
+      "expected": "EXCEPTION",
+      "actual": "EXCEPTION",
+      "expected_reasons": "Zero-amount payment",
+      "actual_reasons": "Zero-amount payment",
+      "match": true
+    }
+  ],
+  "bad": [
+    {
+      "row": 2,
+      "id": "pay_TEST_B01",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "expected_reasons": "more than 2 decimal places",
+      "actual_reasons": "amount has more than 2 decimal places",
+      "match": true
+    },
+    {
+      "row": 3,
+      "id": "pay_TEST_B02",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "expected_reasons": "negative",
+      "actual_reasons": "amount cannot be negative",
+      "match": true
+    },
+    {
+      "row": 4,
+      "id": "pay_TEST_B03",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "expected_reasons": "loan_id is required",
+      "actual_reasons": "loan_id is required",
+      "match": true
+    },
+    {
+      "row": 5,
+      "id": "pay_TEST_B04",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "expected_reasons": "numeric",
+      "actual_reasons": "amount must be numeric without thousands separators",
+      "match": true
+    },
+    {
+      "row": 6,
+      "id": "pay_TEST_B05",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "expected_reasons": "numeric",
+      "actual_reasons": "amount must be numeric without thousands separators",
+      "match": true
+    },
+    {
+      "row": 7,
+      "id": "pay_TEST_T01",
+      "expected": "SKIPPED",
+      "actual": "SKIPPED",
+      "expected_reasons": "Repeated payment_id",
+      "actual_reasons": "Repeated payment_id; original record unchanged",
+      "match": true
+    },
+    {
+      "row": 8,
+      "id": "(blank payment_id)",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "expected_reasons": "payment_id is required",
+      "actual_reasons": "payment_id is required",
+      "match": true
+    },
+    {
+      "row": 9,
+      "id": "pay_TEST_B08",
+      "expected": "READY",
+      "actual": "READY",
+      "expected_reasons": "",
+      "actual_reasons": "All reconciliation checks passed",
+      "match": true
+    },
+    {
+      "row": 10,
+      "id": "pay_TEST_B08",
+      "expected": "SKIPPED",
+      "actual": "SKIPPED",
+      "expected_reasons": "Repeated payment_id",
+      "actual_reasons": "Repeated payment_id; original record unchanged",
+      "match": true
+    },
+    {
+      "row": 11,
+      "id": "pay_TEST_B09",
+      "expected": "REJECTED",
+      "actual": "REJECTED",
+      "expected_reasons": "more than 2 decimal places",
+      "actual_reasons": "gateway_fee has more than 2 decimal places",
+      "match": true
+    }
+  ],
+  "logic_summary": {
+    "READY": 11,
+    "PENDING": 3,
+    "EXCEPTION": 18,
+    "REJECTED": 0,
+    "NEEDS MAPPING": 1,
+    "NOT ELIGIBLE": 1,
+    "SKIPPED": 0
+  },
+  "bad_summary": {
+    "READY": 1,
+    "PENDING": 0,
+    "EXCEPTION": 0,
+    "REJECTED": 7,
+    "NEEDS MAPPING": 0,
+    "NOT ELIGIBLE": 0,
+    "SKIPPED": 2
+  }
+}

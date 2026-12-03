@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const context=vm.createContext({esc:v=>String(v??''),icon:()=>'',filterSelect:()=>'<select></select>',key:v=>String(v??'').toLowerCase(),empty:(a,b)=>a+' '+b,button:()=>'',batchTable:rows=>rows.map(r=>r.filename).join('|'),state:{batches:[{filename:'transactions.csv',kind:'transactions',summary:{new:2,skipped:0,rejected:1,needs_mapping:0}},{filename:'bank.csv',kind:'settlements',summary:{new:2,skipped:0,rejected:0,needs_mapping:0}}]}});
+vm.runInContext(read('workspace/product-ui.js'),context);
+const run=s=>vm.runInContext(s,context);
+assert.equal(run("productPager(63,2,20,'result').start"),20);
+assert.equal(run("productPager(63,8,20,'result').end"),63);
+assert.equal(run("productPager(0,1,20,'batch').start"),0);
+assert.match(run("productPager(63,4,20,'result').html"),/Showing <b>61–63<\/b> of 63/);
+assert.match(run("productBatchOutcome='rejected'; productBatchRows()"),/transactions.csv/);
+assert.doesNotMatch(run("productBatchRows()"),/bank.csv/);
+assert.match(run("productBatchOutcome='clean'; productBatchRows()"),/bank.csv/);
+assert.match(run("productBatchSearch='nonexistent'; productBatchRows()"),/No batches match/);
+const root=read('dist/server/index.js');for(const token of ['function productImport','function productResults','function productMappings','function productBatches','function lifecyclePage','product-source-grid','Beneficiary accounts','product-metric','product-result-status'])assert(root.includes(token),token);
+console.log('PASS: product UI assembled, pagination boundaries, batch search and outcome filters.');

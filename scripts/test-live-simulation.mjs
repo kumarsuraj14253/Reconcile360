@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readdirSync,readFileSync} from 'node:fs';
+import worker from '../dist/server/index.js';
+const db=new DatabaseSync(':memory:');for(const x of readdirSync(new URL('../drizzle/',import.meta.url)).filter(x=>x.endsWith('.sql')).sort())db.exec(readFileSync(new URL('../drizzle/'+x,import.meta.url),'utf8'));
+function prepare(sql,args=[]){return {bind(...a){return prepare(sql,a)},all:async()=>({results:db.prepare(sql).all(...args)}),first:async()=>db.prepare(sql).get(...args),run:async()=>db.prepare(sql).run(...args)}}
+const env={DB:{prepare,batch:async ss=>{db.exec('BEGIN');try{for(const s of ss)await s.run();db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}}};
+async function post(path,b){const r=await worker.fetch(new Request('http://localhost/api/workspace/'+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),env);const t=await r.text();assert.equal(r.status,200,t.slice(0,1200));return JSON.parse(t)}
+const a=await post('live/pulse',{trigger:'open',gateway:'ALL'});console.log('First pulse',a.current.total,a.current.verified,a.stlm.metrics.total,a.stbm.month);
+assert(a.simulation&&a.current.total>0&&a.stlm.metrics.total>0);assert(a.history.length===3);assert(a.stbm.full_month_verified===Math.max(...a.history.map(h=>h.metrics.verified)));assert(a.series.current.at(-1).verified===a.current.verified);
+const b=await post('live/pulse',{trigger:'refresh',gateway:'ALL'});assert(b.current.total>a.current.total);
+const x=await post('live/pulse',{advance:false,gateway:'Cashfree'});assert(x.gateways.every(g=>g.name==='Cashfree'));assert(x.stream.every(g=>g.gateway==='Cashfree'));
+const row=b.stream.find(r=>r.origin==='pulse');assert(row);const detail=await post('live/detail',{payment_key:row.payment_key});assert(detail.record.result.status===row.status);assert(detail.record.payload.amount===row.amount);assert.equal(detail.settlements.length,0);
+const toReady=db.prepare("SELECT payment_key FROM demo_live_payments WHERE origin='pulse' AND initial_status='PENDING' AND final_status='READY' ORDER BY received_at DESC LIMIT 1").get();
+if(toReady){db.prepare('UPDATE demo_live_payments SET evidence_at=? WHERE payment_key=?').run(Date.now()-1,toReady.payment_key);const settled=await post('live/detail',toReady);assert.equal(settled.record.result.status,'READY');assert.equal(settled.settlements.length,2);}
+const nowIST=new Date(b.as_of+19800000);const lastIST=new Date(b.stlm.as_of+19800000);assert.equal(nowIST.getUTCHours(),lastIST.getUTCHours());assert.equal(nowIST.getUTCMinutes(),lastIST.getUTCMinutes());
+assert.equal(db.prepare('SELECT COUNT(*) c FROM mapped_transactions').get().c,0);assert.equal(db.prepare('SELECT COUNT(*) c FROM import_batches').get().c,0);
+const r=await worker.fetch(new Request('http://localhost/api/workspace/state'),env);assert.equal((await r.json()).transactions.length,0);
+console.log('PASS: simulated API ingestion, actual engine outcomes, fresh refresh, independent ledger, like-for-like benchmarks, gateway filter, and evidence arrival gating.');
+const ask=(question,source='simulation')=>post('ask',{question,source});
+const mapping=await ask('Which lender is mapped to which MID?');assert(mapping.rows.some(r=>r[0]==='MID_TEST_RZP_01'&&r[2].includes('Northwind')));assert(mapping.rows.some(r=>r[0]==='payu_mid_LENDIFY_03'&&r[3].includes('Inactive')));
+const fees=await ask('What gateway charges are configured for MID_TEST_RZP_01?');assert(fees.rows.length===1&&fees.rows[0][4]==='2% + 18% GST');
+const monthly=await ask('Show monthly payment report for the last 3 months');assert(monthly.rows.length===3);assert(monthly.rows.every(r=>/^\d{4}-\d{2}$/.test(r[0])));
+const currentReport=await ask('How many payments this month?');assert.equal(Number(currentReport.rows[0][1].replaceAll(',','')),b.current.total);
+const bench=await ask('Compare current MTD with STLM and STBM');assert(bench.rows.some(r=>r[0].startsWith('STBM')));assert(bench.rows.some(r=>r[0]==='STLD'));
+const charge=await ask('Total gateway charges by gateway this month');assert(charge.title.includes('Fee & allocation'));assert(charge.rows.some(r=>r[0]==='Razorpay'));
+const lookup=await ask('Why did '+row.payment_id+' fail reconciliation?');assert(lookup.rows.length===1);assert.equal(lookup.rows[0][0],row.payment_id);
+const refund=await ask('What are refund rules?');assert(refund.rows.some(r=>r[0]==='D9'));assert(refund.rows.some(r=>r[0]==='D2'&&r[3].includes('not enforced')));
+const mapping2=await ask('Which lender does MID_TEST_RZP_01 belong to?');assert.equal(mapping2.rows.length,1);assert(mapping2.rows[0][2].includes('Northwind'));
+const orderLookup=await ask('Details for '+detail.record.payload.order_id);assert.equal(orderLookup.rows[0][0],row.payment_id);
+const prev=new Date(Date.now()+19800000-86400000).toISOString().slice(0,10);const dd=prev.split('-').reverse().join('/');
+const byISO=await ask('Total payments on '+prev);const byIndian=await ask('Total payments on '+dd);assert.deepEqual(byIndian.rows,byISO.rows);
+const avg=await ask('Average payment value this month');assert(avg.headers.includes('Average gross'));
+const pend=await ask('Pending refunds this month','uploaded');assert(pend.title.includes('awaiting bank proof'));
+const uploaded=await ask('Show monthly reconciliation report','uploaded');assert.equal(uploaded.rows.length,0);assert(uploaded.source.includes('Imported'));
+const csv='payment_id,loan_id,merchant_id,amount,payment_status,payment_date,order_id\npay_ASK_DEMO,loan_ASK_DEMO,MID_TEST_RZP_01,4494,CAPTURED,'+prev+',order_ASK_DEMO';
+const imp={kind:'transactions',filename:'ask.csv',csv};const preview=await post('import',imp);await post('import',{...imp,commit:true,signature:preview.signature});
+const uploadedDay=await ask('How many pending payments on '+prev,'uploaded');assert.equal(uploadedDay.rows[0][1],'1');assert.equal(uploadedDay.rows[0][2],'₹4,494.00');
+const uploadedOrder=await ask('Details of order_ASK_DEMO','uploaded');assert.equal(uploadedOrder.rows[0][0],'pay_ASK_DEMO');
+const no=L=>L.rows.length===0;assert(no(await ask('Who is the CEO of Jupiter?')));
+console.log('PASS: natural-language monthly/date totals, same-time comparisons, individual payment investigation, fee and mapping configuration, refund catalogue, source isolation, unsupported-intent response.');
